@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嘉北星球大冒險 - 小一新生報到</title>
+    <!-- 引入圓潤可愛的 Google 字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --primary-yellow: #FFC107;
+            --bg-color: #FFFDF7;
+            --text-main: #333333;
+            --text-light: #666666;
+            --card-bg: #FFFFFF;
+            --btn-red: #FF6B6B;
+            --btn-gray: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            /* 可愛的手繪風網點背景 */
+            background-image: radial-gradient(#FFE082 1.5px, transparent 1.5px);
+            background-size: 25px 25px;
+        }
+
+        .container {
+            max-width: 600px; /* 適合手機與平板的寬度，防呆集中視覺 */
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 頂部歡迎區 */
+        .hero-section {
+            text-align: center;
+            padding: 30px 0 20px 0;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        /* 巧比鹿圖片專屬樣式 */
+        .mascot-img {
+            width: 180px;
+            height: auto;
+            animation: bounce 2.5s infinite ease-in-out;
+            display: inline-block;
+            filter: drop-shadow(0px 8px 12px rgba(0,0,0,0.15));
+            margin-bottom: 10px;
+        }
+
+        .title {
+            color: var(--primary-green);
+            font-size: 28px;
+            font-weight: 900;
+            margin: 5px 0 10px 0;
+            text-shadow: 2px 2px 0px #FFF, 4px 4px 0px rgba(76,175,80,0.2);
+        }
+        .subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 0;
+        }
+
+        /* 區塊共同樣式 */
+        .section-card {
+            background-color: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 3px solid #FFF;
+            position: relative;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #333;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #E0E0E0;
+        }
+
+        /* 防呆步驟設計 */
+        .step-box {
+            background: #F9FBE7;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 6px solid var(--primary-green);
+        }
+        .step-title {
+            font-weight: 900;
+            font-size: 18px;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 標籤 */
+        .badge {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 900;
+            color: white;
+            display: inline-block;
+        }
+        .badge-req { background-color: var(--btn-red); animation: pulse 1.5s infinite; }
+        .badge-opt { background-color: #9E9E9E; }
+
+        /* 果凍大按鈕 */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 900;
+            text-decoration: none;
+            border-radius: 50px;
+            color: white;
+            box-sizing: border-box;
+            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 6px 0px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0px rgba(0,0,0,0.1);
+        }
+        .btn-main { background-color: var(--primary-green); box-shadow: 0 6px 0px #388E3C; }
+        .btn-main:active { box-shadow: 0 0px 0px #388E3C; }
+        
+        .btn-red { background-color: var(--btn-red); box-shadow: 0 6px 0px #D32F2F; }
+        .btn-red:active { box-shadow: 0 0px 0px #D32F2F; }
+
+        .btn-outline { background-color: white; color: var(--text-main); border: 2px solid #BDBDBD; box-shadow: 0 4px 0px #BDBDBD; }
+        .btn-outline:active { box-shadow: 0 0px 0px #BDBDBD; transform: translateY(4px); }
+
+        .btn-drive { background-color: #4285F4; box-shadow: 0 6px 0px #1565C0; }
+        .btn-drive:active { box-shadow: 0 0px 0px #1565C0; }
+
+        .btn-game { background-color: var(--primary-yellow); color: #333; box-shadow: 0 6px 0px #F57F17; font-size: 20px; }
+        .btn-game:active { box-shadow: 0 0px 0px #F57F17; }
+
+        /* 資訊小卡 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .info-card {
+            background: #FFF;
+            border: 2px solid #EEEEEE;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+        .info-card h4 { margin: 0 0 10px 0; color: var(--primary-green); font-size: 16px; }
+        .info-card ul { text-align: left; padding-left: 20px; margin: 0; font-size: 14px; color: var(--text-light); }
+
+        /* 頁尾 */
+        .footer { text-align: center; padding: 20px 20px 80px 20px; color: var(--text-light); font-size: 14px; } /* 底部增加 padding 避免被音樂按鈕擋住 */
+
+        /* --- 漂浮音樂按鈕設計 --- */
+        .music-float-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--primary-yellow);
+            color: #333;
+            border: 3px solid #FFF;
+            border-radius: 50px;
+            padding: 10px 18px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            animation: pulse-music 2s infinite; /* 提示點擊的發光動畫 */
+        }
+        .music-float-btn:active { transform: scale(0.9); }
+        .music-float-btn.playing {
+            background-color: var(--primary-green);
+            color: white;
+            animation: none; /* 播放後停止發光提示 */
+            box-shadow: 0 5px 15px rgba(76,175,80,0.4);
+        }
+        .music-icon { display: inline-block; }
+        .playing .music-icon { animation: spin 2s linear infinite; } /* 音符旋轉特效 */
+
+        /* 動畫 */
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); box-shadow: 0 0 15px rgba(255, 107, 107, 0.5); } 100% { transform: scale(1); } }
+        @keyframes pulse-music { 0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(255, 193, 7, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* 手機版微調 */
+        @media (max-width: 480px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .mascot-img { width: 150px; }
+            .music-float-btn { bottom: 15px; right: 15px; font-size: 14px; padding: 8px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 隱藏的音訊標籤 (loop=無限循環播放) -->
+<audio id="bgAudio" loop>
+    <source src="01.mp3" type="audio/mpeg">
+    您的瀏覽器不支援音樂播放。
+</audio>
+
+<div class="container">
+
+    <!-- 頂部視覺區 -->
+    <div class="hero-section">
+        <img src="01.PNG" alt="嘉北國小巧比鹿" class="mascot-img">
+        <h1 class="title">歡迎光臨嘉北星球！</h1>
+        <p class="subtitle">115學年度小一新生報到囉🎒</p>
+    </div>
+
+    <!-- 第一區：新生報到公告區 -->
+    <div class="section-card">
+        <h2 class="section-title">📝 家長闖關任務區</h2>
+        <p style="text-align: center; margin-top:-15px; color:#FF6B6B; font-weight:bold; font-size:14px;">請爸爸媽媽依序完成以下「兩大步驟」</p>
+
+        <div class="step-box">
+            <div class="step-title">
+                <span style="background:var(--primary-green); color:white; padding:2px 8px; border-radius:10px;">任務 1</span>
+                新生報到系統
+                <span class="badge badge-req">👉 必填</span>
+            </div>
+            <a href="https://one.cy.edu.tw/new/203608" target="_blank" class="btn btn-main">✨ 點我進入線上報到</a>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">
+                <span style="background:var(--primary-green); color:white; padding:2px 8px; border-radius:10px;">任務 2</span>
+                填寫新生調查單
+            </div>
+            <a href="https://forms.gle/Zs7qwDT9ZBrDmaTq6" target="_blank" class="btn btn-red">🗣️ 本土語言調查單 <span class="badge badge-req">必填</span></a>
+            <a href="https://forms.gle/3DwLBRgHnmBQTEtv9" target="_blank" class="btn btn-outline">♊ 雙胞胎編班調查 <span class="badge badge-opt">選填</span></a>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>📥 開學需繳交給老師</h4>
+                <ul>
+                    <li>視力及屈光異常檢查表</li>
+                    <li>語言選修調查表</li>
+                    <li>牙齒檢查表</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h4>🎁 開學學校的見面禮</h4>
+                <div style="font-size:30px; margin:10px 0;">🎒✏️📖</div>
+                <p style="font-size:13px; margin:0; color:#666;">一只餐袋、實用文具與精美繪本喔！</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第二區：資料下載區 -->
+    <div class="section-card">
+        <h2 class="section-title">📁 巧比鹿的百寶箱</h2>
+        <p style="text-align: center; color: var(--text-light); margin-bottom: 20px;">開學需要的所有紙本通知單與表單，<br>都幫您整理在雲端資料夾囉！</p>
+        <a href="https://drive.google.com/drive/folders/1wL0mTZMHYTQ7Nm1ZIKygs0LsqXanT7dg?usp=drive_link" target="_blank" class="btn btn-drive">☁️ 一鍵下載新生資料包</a>
+    </div>
+
+    <!-- 第三區：遊戲區 -->
+    <div class="section-card" style="border: 4px solid var(--primary-yellow);">
+        <h2 class="section-title">🎮 孩子專屬遊戲時間</h2>
+        <p style="text-align: center; color: var(--text-light); margin-bottom: 20px;">報到手續完成啦！快牽著寶貝的手，<br>跟著巧比鹿一起挑戰小遊戲，認識校園吧！</p>
+        <a href="https://gemini.google.com/share/d26d9c59ead0" target="_blank" class="btn btn-game">🦌 點我開始校園大冒險！ GO</a>
+    </div>
+
+    <!-- 頁尾 -->
+    <div class="footer">
+        <p>期待在美麗的嘉北校園，看見你們燦爛的笑容！💛</p>
+        <p style="font-size: 12px;">如有疑問，請洽嘉北國小教務處</p>
+    </div>
+
+</div>
+
+<!-- 右下角漂浮音樂控制按鈕 -->
+<button id="musicBtn" class="music-float-btn">
+    <span class="music-icon">🎵</span> <span id="musicText">開啟音樂</span>
+</button>
+
+<!-- 音樂控制 Javascript -->
+<script>
+    const audio = document.getElementById('bgAudio');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicText = document.getElementById('musicText');
+    let isPlaying = false;
+
+    // 點擊按鈕播放或暫停
+    musicBtn.addEventListener('click', function() {
+        if (isPlaying) {
+            audio.pause();
+            musicBtn.classList.remove('playing');
+            musicText.innerText = '開啟音樂';
+            musicBtn.querySelector('.music-icon').innerText = '🎵';
+        } else {
+            audio.play().catch(function(error) {
+                console.log('播放被瀏覽器阻擋：', error);
+            });
+            musicBtn.classList.add('playing');
+            musicText.innerText = '音樂播放中';
+            musicBtn.querySelector('.music-icon').innerText = '🎶';
+        }
+        isPlaying = !isPlaying;
+    });
+
+    // 小彩蛋：如果家長點擊了畫面上任何其他連結或大按鈕，也嘗試悄悄啟動音樂 (提升沉浸感)
+    document.body.addEventListener('click', function autoPlay() {
+        if (!isPlaying) {
+            audio.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+                musicText.innerText = '音樂播放中';
+                musicBtn.querySelector('.music-icon').innerText = '🎶';
+            }).catch(() => {
+                // 如果瀏覽器仍阻擋，則不做任何事，等家長自己按右下角按鈕
+            });
+        }
+        // 啟動過一次後就移除這個全域監聽器，避免干擾效能
+        document.body.removeEventListener('click', autoPlay);
+    }, { once: true });
+</script>
+
+</body>
+</html>
