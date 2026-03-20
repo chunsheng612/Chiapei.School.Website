@@ -31,7 +31,7 @@
         }
 
         .container {
-            max-width: 600px; /* 適合手機與平板的寬度，防呆集中視覺 */
+            max-width: 600px;
             margin: 0 auto;
             padding: 20px;
         }
@@ -95,6 +95,17 @@
             margin-bottom: 20px;
             border-left: 6px solid var(--primary-green);
         }
+        
+        /* 🔥 校長特製：超明顯警告任務框 */
+        .step-box-alert {
+            background: #FFF0F0; /* 淺紅色底 */
+            border: 3px solid var(--btn-red); /* 粗紅框 */
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
+        }
+
         .step-title {
             font-weight: 900;
             font-size: 18px;
@@ -102,10 +113,15 @@
             margin-bottom: 15px;
             display: flex;
             align-items: center;
+            flex-wrap: wrap; /* 讓長標籤可以自動換行 */
             gap: 10px;
         }
+        
+        .step-title-red {
+            color: #D32F2F;
+        }
 
-        /* 標籤 */
+        /* 🔥 更大、更暴力的警告標籤 */
         .badge {
             font-size: 12px;
             padding: 4px 10px;
@@ -114,26 +130,53 @@
             color: white;
             display: inline-block;
         }
-        .badge-req { background-color: var(--btn-red); animation: pulse 1.5s infinite; }
+        .badge-req-mega {
+            background-color: #E53935; /* 更深的紅色 */
+            font-size: 15px; /* 字體變大 */
+            padding: 6px 12px;
+            border: 2px solid white;
+            box-shadow: 0 0 10px rgba(229, 57, 53, 0.4);
+            animation: pulse-big 1.2s infinite; /* 彈跳頻率變快更吸睛 */
+        }
         .badge-opt { background-color: #9E9E9E; }
+
+        /* 提示引導文字 */
+        .helper-text {
+            text-align: center;
+            color: #D32F2F;
+            font-weight: 900;
+            font-size: 15px;
+            margin: -5px 0 12px 0;
+        }
 
         /* 果凍大按鈕 */
         .btn {
-            display: block;
+            display: flex;
+            flex-direction: column; /* 讓按鈕內的文字可以上下排 */
+            align-items: center;
+            justify-content: center;
             width: 100%;
-            padding: 18px 10px;
+            padding: 16px 10px;
             text-align: center;
-            font-size: 18px;
+            font-size: 20px; /* 按鈕主標題變大 */
             font-weight: 900;
             text-decoration: none;
-            border-radius: 50px;
+            border-radius: 15px; /* 改為圓角矩形，放入兩行字比較好看 */
             color: white;
             box-sizing: border-box;
             transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             box-shadow: 0 6px 0px rgba(0,0,0,0.1);
             margin-bottom: 15px;
             cursor: pointer;
+            line-height: 1.3;
         }
+        .btn-subtext {
+            font-size: 14px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.9);
+            margin-top: 4px;
+        }
+
         .btn:active {
             transform: translateY(6px);
             box-shadow: 0 0px 0px rgba(0,0,0,0.1);
@@ -144,13 +187,13 @@
         .btn-red { background-color: var(--btn-red); box-shadow: 0 6px 0px #D32F2F; }
         .btn-red:active { box-shadow: 0 0px 0px #D32F2F; }
 
-        .btn-outline { background-color: white; color: var(--text-main); border: 2px solid #BDBDBD; box-shadow: 0 4px 0px #BDBDBD; }
+        .btn-outline { background-color: white; color: var(--text-main); border: 2px solid #BDBDBD; box-shadow: 0 4px 0px #BDBDBD; flex-direction: row; gap: 8px;}
         .btn-outline:active { box-shadow: 0 0px 0px #BDBDBD; transform: translateY(4px); }
 
-        .btn-drive { background-color: #4285F4; box-shadow: 0 6px 0px #1565C0; }
+        .btn-drive { background-color: #4285F4; box-shadow: 0 6px 0px #1565C0; flex-direction: row;}
         .btn-drive:active { box-shadow: 0 0px 0px #1565C0; }
 
-        .btn-game { background-color: var(--primary-yellow); color: #333; box-shadow: 0 6px 0px #F57F17; font-size: 20px; }
+        .btn-game { background-color: var(--primary-yellow); color: #333; box-shadow: 0 6px 0px #F57F17; font-size: 20px; flex-direction: row;}
         .btn-game:active { box-shadow: 0 0px 0px #F57F17; }
 
         /* 資訊小卡 */
@@ -171,7 +214,7 @@
         .info-card ul { text-align: left; padding-left: 20px; margin: 0; font-size: 14px; color: var(--text-light); }
 
         /* 頁尾 */
-        .footer { text-align: center; padding: 20px 20px 80px 20px; color: var(--text-light); font-size: 14px; } /* 底部增加 padding 避免被音樂按鈕擋住 */
+        .footer { text-align: center; padding: 20px 20px 80px 20px; color: var(--text-light); font-size: 14px; }
 
         /* --- 漂浮音樂按鈕設計 --- */
         .music-float-btn {
@@ -192,22 +235,17 @@
             align-items: center;
             gap: 8px;
             transition: all 0.3s ease;
-            animation: pulse-music 2s infinite; /* 提示點擊的發光動畫 */
+            animation: pulse-music 2s infinite;
         }
         .music-float-btn:active { transform: scale(0.9); }
-        .music-float-btn.playing {
-            background-color: var(--primary-green);
-            color: white;
-            animation: none; /* 播放後停止發光提示 */
-            box-shadow: 0 5px 15px rgba(76,175,80,0.4);
-        }
+        .music-float-btn.playing { background-color: var(--primary-green); color: white; animation: none; box-shadow: 0 5px 15px rgba(76,175,80,0.4); }
         .music-icon { display: inline-block; }
-        .playing .music-icon { animation: spin 2s linear infinite; } /* 音符旋轉特效 */
+        .playing .music-icon { animation: spin 2s linear infinite; }
 
         /* 動畫 */
         @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); box-shadow: 0 0 15px rgba(255, 107, 107, 0.5); } 100% { transform: scale(1); } }
+        @keyframes pulse-big { 0% { transform: scale(1); } 50% { transform: scale(1.06); box-shadow: 0 0 18px rgba(229, 57, 53, 0.6); } 100% { transform: scale(1); } }
         @keyframes pulse-music { 0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(255, 193, 7, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); } }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
@@ -216,6 +254,8 @@
             .info-grid { grid-template-columns: 1fr; }
             .mascot-img { width: 150px; }
             .music-float-btn { bottom: 15px; right: 15px; font-size: 14px; padding: 8px 15px; }
+            .step-title { font-size: 16px; }
+            .badge-req-mega { font-size: 14px; padding: 4px 8px; }
         }
     </style>
 </head>
@@ -239,24 +279,37 @@
     <!-- 第一區：新生報到公告區 -->
     <div class="section-card">
         <h2 class="section-title">📝 家長闖關任務區</h2>
-        <p style="text-align: center; margin-top:-15px; color:#FF6B6B; font-weight:bold; font-size:14px;">請爸爸媽媽依序完成以下「兩大步驟」</p>
-
-        <div class="step-box">
-            <div class="step-title">
-                <span style="background:var(--primary-green); color:white; padding:2px 8px; border-radius:10px;">任務 1</span>
-                新生報到系統
-                <span class="badge badge-req">👉 必填</span>
+        
+        <!-- 🔥 校長優化版：最暴力的防呆任務 1 -->
+        <div class="step-box-alert">
+            <div class="step-title step-title-red">
+                <span style="background:var(--btn-red); color:white; padding:2px 8px; border-radius:10px;">任務 1</span>
+                新生線上報到系統
+                <span class="badge badge-req-mega">🚨 沒填不算報到喔！</span>
             </div>
-            <a href="https://one.cy.edu.tw/new/203608" target="_blank" class="btn btn-main">✨ 點我進入線上報到</a>
+            <p class="helper-text">👇 這是最重要的第一步 👇</p>
+            <a href="https://one.cy.edu.tw/new/203608" target="_blank" class="btn btn-main">
+                <span>✨ 點我進入線上報到</span>
+                <span class="btn-subtext">(點擊開啟系統，請務必完成)</span>
+            </a>
         </div>
 
+        <!-- 🔥 校長優化版：白話文引導的任務 2 -->
         <div class="step-box">
             <div class="step-title">
                 <span style="background:var(--primary-green); color:white; padding:2px 8px; border-radius:10px;">任務 2</span>
                 填寫新生調查單
             </div>
-            <a href="https://forms.gle/Zs7qwDT9ZBrDmaTq6" target="_blank" class="btn btn-red">🗣️ 本土語言調查單 <span class="badge badge-req">必填</span></a>
-            <a href="https://forms.gle/3DwLBRgHnmBQTEtv9" target="_blank" class="btn btn-outline">♊ 雙胞胎編班調查 <span class="badge badge-opt">選填</span></a>
+            <p class="helper-text" style="color:var(--text-light); font-size:14px;">👇 報到完後，請順手幫我們填寫 👇</p>
+            
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeKJgY47u_rl9D-X8g5BOEXpKH7pSibWBbcb-jdZxo-ydbZpg/viewform?usp=dialog" target="_blank" class="btn btn-red">
+                <span>🗣️ 本土語言調查單</span>
+                <span class="btn-subtext">🌟 拜託家長，這個也一定要填喔！</span>
+            </a>
+            
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScPap7_y3oyb5eNcyge_v3Amq1bfPX7u21mcK_mXoEfwsJQDg/viewform?usp=dialog" target="_blank" class="btn btn-outline">
+                ♊ 雙胞胎編班調查 <span class="badge badge-opt">可選填</span>
+            </a>
         </div>
 
         <div class="info-grid">
@@ -287,7 +340,7 @@
     <div class="section-card" style="border: 4px solid var(--primary-yellow);">
         <h2 class="section-title">🎮 孩子專屬遊戲時間</h2>
         <p style="text-align: center; color: var(--text-light); margin-bottom: 20px;">報到手續完成啦！快牽著寶貝的手，<br>跟著巧比鹿一起挑戰小遊戲，認識校園吧！</p>
-        <a href="https://gemini.google.com/share/d26d9c59ead0" target="_blank" class="btn btn-game">🦌 點我開始校園大冒險！ GO</a>
+        <a href="https://gemini.google.com/share/6af3456b2f26" target="_blank" class="btn btn-game">🦌 點我開始校園大冒險！ GO</a>
     </div>
 
     <!-- 頁尾 -->
